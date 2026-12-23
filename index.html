@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14323a">
+<title>Plumbline</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#14323a;--panel:#1d444d;--ink:#eef5f2;--dim:#9dbab8;--line:#ffd447;--bad:#ff6b57;--good:#6fe0a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:640px;margin:auto;padding:12px}
+h1{font-size:1.1rem;margin:0 0 8px}
+canvas{display:block;width:100%;background:#000}
+#view{min-height:240px;touch-action:manipulation}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid #47707a;border-radius:6px;padding:10px 14px}
+button[aria-pressed=true]{background:var(--line);color:#14323a}
+#status{font-size:1.3rem;font-weight:600;min-height:1.8em}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+.nums b{display:block;font-size:2rem;font-variant-numeric:tabular-nums}
+.nums span,small{color:var(--dim)}
+#strip{height:28px}
+#flash{position:fixed;inset:0;background:#2f7bff;opacity:0;pointer-events:none}
+#flash.on{opacity:.6}
+</style>
+</head>
+<body>
+<main>
+<h1>Plumbline</h1>
+<canvas id="view" width="480" height="640"></canvas>
+<p id="status" aria-live="polite">Press start to open the camera.</p>
+<div class="row">
+<button id="start">Start camera</button>
+<button id="flip">Switch camera</button>
+<button id="calib">Calibrate</button>
+<button id="angle" aria-pressed="false">Measure angle</button>
+<button id="freeze" aria-pressed="false">Freeze</button>
+</div>
+<div class="nums">
+<div><b id="neck">–</b><span>neck forward</span></div>
+<div><b id="torso">–</b><span>torso lean</span></div>
+<div><b id="elbow">–</b><span>elbow</span></div>
+</div>
+<p><small id="level">Phone tilt: waiting for sensor</small></p>
+<div class="row">
+<label>Alert after <select id="delay"><option value="10">10 s</option><option value="30" selected>30 s</option><option value="60">60 s</option></select></label>
+<label><input type="checkbox" id="sound" checked> Sound</label>
+<label>Move reminder <select id="move"><option value="0">off</option><option value="30" selected>30 min</option><option value="45">45 min</option></select></label>
+</div>
+<p id="stats"><small>Calibrate to start recording a session.</small></p>
+<canvas id="strip" width="600" height="28" aria-label="Session timeline: green good, red off"></canvas>
+<div class="row"><button id="save">Save session</button><button id="export">Export CSV</button></div>
+<p><small>Stand the phone side-on, level, with ear, shoulder and hip in view. Video never leaves this device.</small></p>
+</main>
+<div id="flash"></div>
+<script src="app.js" type="module"></script>
+</body>
+</html>
